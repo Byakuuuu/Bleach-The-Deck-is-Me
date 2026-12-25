@@ -1,0 +1,21 @@
+services:
+  game-server:
+    build: ./server
+    environment:
+      PORT: "3000"
+      GAME_SERVER_TOKEN: "${GAME_SERVER_TOKEN:-}"
+    networks: [internal]
+    restart: unless-stopped
+
+  bot:
+    build: ./bot
+    environment:
+      FLUXER_BOT_TOKEN: "${FLUXER_BOT_TOKEN}"
+      GAME_SERVER_URL: "http://game-server:3000"
+      GAME_SERVER_TOKEN: "${GAME_SERVER_TOKEN:-}"
+    depends_on: [game-server]
+    networks: [internal]
+    restart: unless-stopped
+
+networks:
+  internal:
