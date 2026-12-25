@@ -1,0 +1,12 @@
+{
+  "name": "bleach-card-game-bot",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "@fluxerjs/core": "^3.5.0"
+  }
+}
